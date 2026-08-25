@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Daily Muse // Aria Vance — Aesthetic Lifestyle, Fashion, Travel & Creator Journal</title>
+  <meta name="description" content="A curated lifestyle journal documenting timeless style, solo travel, cozy workspace setups, and mindful living by Aria Vance.">
+
+  <!-- Google Fonts: Playfair Display, Plus Jakarta Sans, Cormorant Garamond, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5.3.3 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+  <!-- Bootstrap Icons 1.11.3 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/blog.css">
+</head>
+<body>
+
+  <!-- Top Reading Progress Indicator -->
+  <div id="reading-progress-bar"></div>
+
+  <!-- ==========================================================================
+       MAIN NAVIGATION BAR
+       ========================================================================== -->
+  <nav class="navbar navbar-expand-lg navbar-blogger sticky-top py-3">
+    <div class="container">
+      <!-- Brand Logo -->
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <div class="brand-logo-icon">A</div>
+        <div>
+          <span class="brand-text">The Daily Muse</span>
+          <span class="brand-tagline">By Aria Vance</span>
+        </div>
+      </a>
+
+      <!-- Mobile Toggle -->
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarBloggerMain" aria-controls="navbarBloggerMain" aria-expanded="false" aria-label="Toggle navigation">
+        <i class="bi bi-list fs-2 text-primary"></i>
+      </button>
+
+      <!-- Nav Content -->
+      <div class="collapse navbar-collapse" id="navbarBloggerMain">
+        <!-- Center Nav Links -->
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom active" href="#"><i class="bi bi-journal-richtext me-1"></i> Journal</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#lookbook-section"><i class="bi bi-instagram me-1"></i> Lookbook</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#favorites-section"><i class="bi bi-bag-heart me-1"></i> Favorites</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="javascript:void(0)" data-bs-toggle="modal" data-bs-target="#aboutAriaModal"><i class="bi bi-person-heart me-1"></i> About Aria</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link nav-link-custom" href="#newsletter-section"><i class="bi bi-envelope-heart me-1"></i> The Muse Club</a>
+          </li>
+        </ul>
+
+        <!-- Right Action Items -->
+        <div class="d-flex align-items-center gap-2 flex-wrap">
+          <!-- Search Bar -->
+          <div class="nav-search-wrap d-none d-md-block">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control nav-search-input" placeholder="Search stories, capsule style, travel...">
+          </div>
+
+          <!-- Bookmarks Trigger -->
+          <button class="btn btn-theme-toggle position-relative" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBookmarks" aria-controls="offcanvasBookmarks" title="Saved Reading List">
+            <i class="bi bi-bookmark-heart text-danger"></i>
+            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="bookmarks-count-badge" style="display:none; font-size:0.65rem;">
+              0
+            </span>
+          </button>
+
+          <!-- Theme Toggle -->
+          <button class="btn btn-theme-toggle" id="btn-theme-toggle" type="button" title="Toggle Velvet / Rose Theme">
+            <i class="bi bi-moon-stars-fill text-primary" id="theme-toggle-icon"></i>
+          </button>
+
+          <!-- Write Article Button -->
+          <button class="btn btn-primary rounded-pill px-3 fw-semibold shadow-sm d-flex align-items-center gap-2" id="btn-write-article">
+            <i class="bi bi-feather"></i>
+            <span>Write Story</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       MAIN CONTAINER
+       ========================================================================== -->
+  <main class="container py-4">
+
+    <!-- Mobile Search Bar -->
+    <div class="d-block d-md-none mb-4">
+      <div class="nav-search-wrap w-100">
+        <i class="bi bi-search"></i>
+        <input type="search" class="form-control nav-search-input w-100" placeholder="Search stories, style, travel...">
+      </div>
+    </div>
+
+    <!-- ==========================================================================
+         HERO BLOGGER GIRL PROFILE SHOWCASE
+         ========================================================================== -->
+    <section class="mb-5" id="hero-profile-container">
+      <!-- Dynamic Profile Hero rendered by blog-app.js -->
+    </section>
+
+    <!-- ==========================================================================
+         INSTAGRAM / LOOKBOOK MOODBOARD SECTION
+         ========================================================================== -->
+    <section class="mb-5" id="lookbook-section">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <span class="text-primary small fw-bold font-serif text-uppercase letter-spacing-1">Visual Diary</span>
+          <h3 class="fw-bold font-serif m-0"><i class="bi bi-camera me-2 text-danger"></i> The Lookbook &amp; Moodboard</h3>
+        </div>
+        <a href="https://instagram.com" target="_blank" class="btn btn-outline-primary btn-sm rounded-pill px-3 d-none d-sm-inline-flex align-items-center gap-1">
+          <i class="bi bi-instagram"></i> Follow @aria.vance
+        </a>
+      </div>
+
+      <div class="row g-3" id="lookbook-moodboard-grid">
+        <!-- Dynamic moodboard images -->
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         SHOP MY FAVORITES / CURRENTLY LOVING
+         ========================================================================== -->
+    <section class="mb-5" id="favorites-section">
+      <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+          <span class="text-primary small fw-bold font-serif text-uppercase letter-spacing-1">Curated Lifestyle</span>
+          <h3 class="fw-bold font-serif m-0"><i class="bi bi-bag-heart me-2 text-danger"></i> Currently Loving &amp; Essentials</h3>
+        </div>
+        <span class="badge bg-secondary-subtle text-body font-monospace">Aria's Top Picks</span>
+      </div>
+
+      <div class="row g-3" id="shop-favorites-row">
+        <!-- Dynamic favorites cards -->
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         JOURNAL FEED CONTROLS & CATEGORIES
+         ========================================================================== -->
+    <section id="explore-section" class="mb-4">
+      <div class="d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3 mb-3">
+        <!-- Category Filter Pills -->
+        <div class="category-pills-bar" id="categories-pill-container">
+          <!-- Dynamic Category Pills -->
+        </div>
+
+        <!-- Sort and View Controls -->
+        <div class="d-flex align-items-center gap-2 flex-shrink-0">
+          <div class="d-flex align-items-center gap-1">
+            <label for="sort-select" class="small text-muted text-nowrap d-none d-sm-inline"><i class="bi bi-sort-down me-1"></i>Sort:</label>
+            <select class="form-select form-select-sm rounded-pill" id="sort-select" style="min-width: 140px;">
+              <option value="latest">Latest Stories</option>
+              <option value="likes">Most Loved</option>
+              <option value="readTime">Quick Reads</option>
+              <option value="oldest">Oldest First</option>
+            </select>
+          </div>
+
+          <!-- View Switcher -->
+          <div class="btn-group" role="group" aria-label="View switch">
+            <button type="button" class="view-btn active" id="view-grid-btn" title="Grid View">
+              <i class="bi bi-grid-fill"></i>
+            </button>
+            <button type="button" class="view-btn" id="view-list-btn" title="Magazine List View">
+              <i class="bi bi-view-stacked"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Counter -->
+      <div class="d-flex align-items-center justify-content-between text-muted small pb-2 border-bottom">
+        <div id="results-count">Showing all stories</div>
+        <div>
+          <button class="btn btn-link btn-sm text-decoration-none text-muted p-0" id="btn-reset-demo-data" title="Reset sample articles">
+            <i class="bi bi-arrow-clockwise me-1"></i> Reset Seed Stories
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         2-COLUMN JOURNAL LAYOUT (FEED + SIDEBAR)
+         ========================================================================== -->
+    <div class="row g-4">
+      
+      <!-- Left Column: Blog Posts Grid / List Feed (8 Cols) -->
+      <div class="col-lg-8">
+        <div id="blog-posts-feed">
+          <!-- Dynamically populated blog cards -->
+        </div>
+      </div>
+
+      <!-- Right Column: Sidebar Widgets (4 Cols) -->
+      <div class="col-lg-4">
+        
+        <!-- Blogger Girl Profile Widget -->
+        <div class="sidebar-widget" id="sidebar-profile-widget">
+          <!-- Dynamic author widget -->
+        </div>
+
+        <!-- Daily Inspiration / Quote Card -->
+        <div class="sidebar-widget quote-widget-card text-center p-4">
+          <div class="text-danger mb-2 fs-3"><i class="bi bi-quote"></i></div>
+          <p class="quote-text mb-3">
+            "To live with intention is to choose quality over quantity, presence over hustle, and authenticity over perfection."
+          </p>
+          <div class="small fw-bold font-serif text-primary">— Aria's Morning Mantra</div>
+        </div>
+
+        <!-- Trending Topics / Aesthetics Tag Cloud -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><i class="bi bi-hash text-danger"></i> Trending Aesthetics</div>
+          <div class="tag-cloud" id="trending-tags-cloud">
+            <!-- Dynamic tags -->
+          </div>
+        </div>
+
+        <!-- Top Loved Stories -->
+        <div class="sidebar-widget">
+          <div class="widget-title"><i class="bi bi-heart-fill text-danger"></i> Most Loved Stories</div>
+          <div id="top-reads-container">
+            <!-- Dynamic mini posts -->
+          </div>
+        </div>
+
+        <!-- Join The Muse Club Newsletter -->
+        <div class="sidebar-widget text-center p-4" id="newsletter-section" style="background: linear-gradient(135deg, rgba(244,63,94,0.08), rgba(251,113,133,0.08));">
+          <div class="display-6 text-danger mb-2">
+            <i class="bi bi-envelope-paper-heart"></i>
+          </div>
+          <h5 class="fw-bold font-serif mb-1">Join The Muse Club</h5>
+          <p class="text-muted small mb-3">A Sunday morning letter with capsule styling tips, secret cafe guides, and creative musings.</p>
+
+          <form id="newsletter-form">
+            <div class="input-group mb-2">
+              <input type="email" class="form-control rounded-start-pill" placeholder="Your email address" required>
+              <button class="btn btn-primary rounded-end-pill px-3" type="submit">Join 🌸</button>
+            </div>
+            <small class="text-muted" style="font-size:0.75rem;">Join 140,000+ mindful readers. No spam ever.</small>
+          </form>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ==========================================================================
+       ABOUT ARIA MODAL (FULL PROFILE & STORY)
+       ========================================================================== -->
+  <div class="modal fade" id="aboutAriaModal" tabindex="-1" aria-labelledby="aboutAriaModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content modal-content-reader shadow-lg">
+        <div class="modal-header border-bottom py-3 px-4">
+          <h5 class="modal-title fw-bold font-serif" id="aboutAriaModalLabel"><i class="bi bi-heart-fill text-danger me-2"></i> About Aria Vance</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 p-md-5">
+          <div class="row g-4 align-items-center mb-4">
+            <div class="col-md-4 text-center">
+              <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80" alt="Aria Vance" class="img-fluid rounded-4 shadow-sm" style="max-height: 280px; object-fit: cover;">
+            </div>
+            <div class="col-md-8">
+              <span class="badge bg-primary-subtle text-danger rounded-pill px-3 py-1 font-serif mb-2">Creator &amp; Storyteller</span>
+              <h3 class="fw-bold font-serif mb-2">Hello, gorgeous! I'm Aria. ✨</h3>
+              <p class="text-muted fs-6 mb-3">
+                I'm a 26-year-old creative developer and fashion columnist splitting my time between quiet cobbled alleys in Paris, tranquil tea rooms in Kyoto, and sun-drenched balconies in Lisbon.
+              </p>
+              <div class="d-flex gap-2 flex-wrap">
+                <span class="profile-pill-badge"><i class="bi bi-cup-hot text-success"></i> Matcha Enthusiast</span>
+                <span class="profile-pill-badge"><i class="bi bi-camera text-primary"></i> 35mm Film Lover</span>
+                <span class="profile-pill-badge"><i class="bi bi-laptop text-info"></i> Creative Coder</span>
+              </div>
+            </div>
+          </div>
+
+          <hr class="my-4">
+
+          <h5 class="fw-bold font-serif mb-3"><i class="bi bi-stars text-warning me-2"></i> Quick Facts &amp; Favorites</h5>
+          <div class="row g-3 mb-4">
+            <div class="col-sm-6">
+              <div class="p-3 bg-body-tertiary rounded-3">
+                <div class="text-muted small text-uppercase fw-bold">Camera Gear</div>
+                <div class="fw-semibold text-body">Fujifilm X100V &amp; Contax T2 (35mm Film)</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 bg-body-tertiary rounded-3">
+                <div class="text-muted small text-uppercase fw-bold">Daily Drink</div>
+                <div class="fw-semibold text-body">Iced Ceremonial Matcha with Oat Milk</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 bg-body-tertiary rounded-3">
+                <div class="text-muted small text-uppercase fw-bold">Favorite Cafe</div>
+                <div class="fw-semibold text-body">% Arabica in Arashiyama, Kyoto</div>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="p-3 bg-body-tertiary rounded-3">
+                <div class="text-muted small text-uppercase fw-bold">Current Reading</div>
+                <div class="fw-semibold text-body">The Creative Act: A Way of Being</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top">
+            <div class="text-muted small">Follow the journey on Instagram <a href="https://instagram.com" target="_blank" class="text-primary fw-semibold text-decoration-none">@aria.vance</a></div>
+            <button type="button" class="btn btn-primary rounded-pill px-4" data-bs-dismiss="modal">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       ARTICLE READER MODAL
+       ========================================================================== -->
+  <div class="modal fade" id="postReaderModal" tabindex="-1" aria-labelledby="postReaderModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content modal-content-reader shadow-lg">
+        <div class="modal-header border-bottom py-3 px-4">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge bg-primary rounded-pill px-3 py-1 font-serif text-white">THE DAILY MUSE</span>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4 p-md-5" id="post-reader-content">
+          <!-- Dynamically populated article content, author card, and comments -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       WRITE / EDIT ARTICLE STUDIO MODAL
+       ========================================================================== -->
+  <div class="modal fade" id="writePostModal" tabindex="-1" aria-labelledby="writePostModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content modal-content-reader shadow-lg">
+        <div class="modal-header border-bottom py-3 px-4">
+          <h5 class="modal-title fw-bold font-serif" id="writePostModalLabel"><i class="bi bi-stars text-danger me-2"></i> Write New Story</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="post-form">
+            
+            <!-- Title -->
+            <div class="mb-3">
+              <label for="post-title-input" class="form-label fw-bold font-serif small">Story Title <span class="text-danger">*</span></label>
+              <input type="text" class="form-control form-control-lg rounded-3 fw-bold font-serif" id="post-title-input" placeholder="e.g. My Secret Coffee &amp; Bookshop Guide to Paris" required>
+            </div>
+
+            <!-- Category & Author Row -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="post-category-select" class="form-label fw-bold small">Category <span class="text-danger">*</span></label>
+                <select class="form-select rounded-3" id="post-category-select" required>
+                  <option value="Fashion & Style">Fashion &amp; Style</option>
+                  <option value="Beauty & Skincare">Beauty &amp; Skincare</option>
+                  <option value="Travel Diaries">Travel Diaries</option>
+                  <option value="Tech & Workspace">Tech &amp; Workspace</option>
+                  <option value="Mindful Living">Mindful Living</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="post-author-input" class="form-label fw-bold small">Author Name</label>
+                <input type="text" class="form-control rounded-3" id="post-author-input" placeholder="Aria Vance" value="Aria Vance">
+              </div>
+            </div>
+
+            <!-- Tags & Excerpt -->
+            <div class="row g-3 mb-3">
+              <div class="col-md-6">
+                <label for="post-tags-input" class="form-label fw-bold small">Tags (comma separated)</label>
+                <input type="text" class="form-control rounded-3" id="post-tags-input" placeholder="CapsuleWardrobe, Travel, Matcha, Aesthetic">
+              </div>
+              <div class="col-md-6">
+                <label for="post-excerpt-input" class="form-label fw-bold small">Short Story Hook</label>
+                <input type="text" class="form-control rounded-3" id="post-excerpt-input" placeholder="A cozy summary for your readers...">
+              </div>
+            </div>
+
+            <!-- Cover Image Selection -->
+            <div class="mb-3">
+              <label class="form-label fw-bold small mb-1">Aesthetic Cover Selection</label>
+              <div class="row g-2 mb-2" id="cover-presets-row">
+                <!-- Cover presets thumbs -->
+              </div>
+              <div class="input-group">
+                <span class="input-group-text"><i class="bi bi-image"></i></span>
+                <input type="url" class="form-control rounded-end-3" id="post-cover-url" placeholder="Or enter custom image URL (https://...)">
+              </div>
+            </div>
+
+            <!-- Markdown Editor -->
+            <div class="mb-3">
+              <div class="d-flex align-items-center justify-content-between mb-1">
+                <label for="post-content-input" class="form-label fw-bold small m-0">Story Body (Markdown Supported) <span class="text-danger">*</span></label>
+                <span class="small text-muted">Supports **bold**, *italic*, ### headings, `code`, > quotes, lists</span>
+              </div>
+
+              <!-- Markdown Formatting Toolbar -->
+              <div class="editor-toolbar">
+                <button type="button" class="tool-btn" data-tool="bold" title="Bold"><i class="bi bi-type-bold"></i></button>
+                <button type="button" class="tool-btn" data-tool="italic" title="Italic"><i class="bi bi-type-italic"></i></button>
+                <button type="button" class="tool-btn" data-tool="heading" title="Heading"><i class="bi bi-type-h2"></i></button>
+                <button type="button" class="tool-btn" data-tool="quote" title="Blockquote"><i class="bi bi-quote"></i></button>
+                <button type="button" class="tool-btn" data-tool="code" title="Code Block"><i class="bi bi-code-slash"></i></button>
+                <button type="button" class="tool-btn" data-tool="list" title="Bullet List"><i class="bi bi-list-ul"></i></button>
+                <button type="button" class="tool-btn" data-tool="link" title="Insert Link"><i class="bi bi-link-45deg"></i></button>
+                <button type="button" class="tool-btn" data-tool="image" title="Insert Image"><i class="bi bi-card-image"></i></button>
+              </div>
+
+              <textarea class="form-control editor-textarea" id="post-content-input" placeholder="Pour your thoughts, recipes, style tips, or travel memories here...
+
+### Subtitle Heading
+Here is the opening story.
+
+> Inspiring thought goes here.
+
+* Key takeaway 1
+* Key takeaway 2" required></textarea>
+            </div>
+
+            <!-- Live Preview -->
+            <div class="mb-3">
+              <label class="form-label fw-bold small text-muted"><i class="bi bi-eye me-1"></i> Live Markdown Preview</label>
+              <div class="preview-pane" id="live-preview-pane">
+                <p class="text-muted text-center py-4">Story preview will render here...</p>
+              </div>
+            </div>
+
+            <!-- Feature Checkbox -->
+            <div class="form-check form-switch mb-4">
+              <input class="form-check-input" type="checkbox" role="switch" id="post-featured-check">
+              <label class="form-check-label small fw-semibold" for="post-featured-check">Highlight as Featured Story</label>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+              <button type="button" class="btn btn-outline-secondary rounded-pill px-4" data-bs-dismiss="modal">Cancel</button>
+              <button type="submit" class="btn btn-primary rounded-pill px-4 fw-semibold" id="btn-submit-post">Publish Story ✨</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       OFFCANVAS BOOKMARKS / READING LIST DRAWER
+       ========================================================================== -->
+  <div class="offcanvas offcanvas-end offcanvas-custom" tabindex="-1" id="offcanvasBookmarks" aria-labelledby="offcanvasBookmarksLabel">
+    <div class="offcanvas-header border-bottom py-3">
+      <h5 class="offcanvas-title fw-bold font-serif" id="offcanvasBookmarksLabel">
+        <i class="bi bi-bookmark-heart-fill text-danger me-2"></i> Saved Stories
+      </h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body p-3" id="bookmarks-list-container">
+      <!-- Dynamic saved bookmarks -->
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       TOAST NOTIFICATION CONTAINER
+       ========================================================================== -->
+  <div class="toast-container toast-container-custom" id="toast-container"></div>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="footer-blogger py-5">
+    <div class="container">
+      <div class="row g-4 mb-5">
+        <!-- Brand & Bio -->
+        <div class="col-lg-4">
+          <a class="d-flex align-items-center gap-2 mb-3 text-decoration-none" href="#">
+            <div class="brand-logo-icon">A</div>
+            <div>
+              <span class="brand-text">The Daily Muse</span>
+              <span class="brand-tagline">By Aria Vance</span>
+            </div>
+          </a>
+          <p class="text-muted small pe-lg-4">
+            A slow living and lifestyle publication exploring capsule aesthetics, solo travels, modern tech, and mindful creativity.
+          </p>
+          <div class="d-flex gap-2 text-muted fs-5 mt-3">
+            <a href="https://instagram.com" target="_blank" class="social-circle-btn"><i class="bi bi-instagram"></i></a>
+            <a href="https://pinterest.com" target="_blank" class="social-circle-btn"><i class="bi bi-pinterest"></i></a>
+            <a href="https://tiktok.com" target="_blank" class="social-circle-btn"><i class="bi bi-tiktok"></i></a>
+            <a href="https://youtube.com" target="_blank" class="social-circle-btn"><i class="bi bi-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="fw-bold font-serif mb-3">Categories</h6>
+          <ul class="list-unstyled text-muted small d-flex flex-column gap-2">
+            <li><a href="#" class="text-decoration-none text-muted hover-primary">Fashion &amp; Style</a></li>
+            <li><a href="#" class="text-decoration-none text-muted hover-primary">Beauty &amp; Skincare</a></li>
+            <li><a href="#" class="text-decoration-none text-muted hover-primary">Travel Diaries</a></li>
+            <li><a href="#" class="text-decoration-none text-muted hover-primary">Tech &amp; Workspace</a></li>
+            <li><a href="#" class="text-decoration-none text-muted hover-primary">Mindful Living</a></li>
+          </ul>
+        </div>
+
+        <!-- Explore Links -->
+        <div class="col-6 col-md-3 col-lg-2">
+          <h6 class="fw-bold font-serif mb-3">Explore</h6>
+          <ul class="list-unstyled text-muted small d-flex flex-column gap-2">
+            <li><a href="javascript:void(0)" class="text-decoration-none text-muted hover-primary" data-bs-toggle="modal" data-bs-target="#aboutAriaModal">About Aria</a></li>
+            <li><a href="#lookbook-section" class="text-decoration-none text-muted hover-primary">Instagram Lookbook</a></li>
+            <li><a href="#favorites-section" class="text-decoration-none text-muted hover-primary">Aria's Favorites</a></li>
+            <li><a href="javascript:void(0)" class="text-decoration-none text-muted hover-primary" data-bs-toggle="modal" data-bs-target="#writePostModal">Submit a Story</a></li>
+            <li><a href="javascript:void(0)" class="text-decoration-none text-muted hover-primary" data-bs-toggle="offcanvas" data-bs-target="#offcanvasBookmarks">Saved Stories</a></li>
+          </ul>
+        </div>
+
+        <!-- Footer Newsletter -->
+        <div class="col-lg-4">
+          <h6 class="fw-bold font-serif mb-3">Sunday Musings Letter</h6>
+          <p class="text-muted small">Receive slow Sunday morning inspiration, book recommendations, and secret travel maps.</p>
+          <form id="footer-newsletter-form">
+            <div class="input-group">
+              <input type="email" class="form-control rounded-start-pill" placeholder="Your email address" required>
+              <button class="btn btn-primary rounded-end-pill px-3" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Copyright -->
+      <div class="d-flex flex-column flex-md-row align-items-center justify-content-between pt-4 border-top text-muted small">
+        <div>
+          &copy; 2026 The Daily Muse by Aria Vance. Crafted with HTML5, CSS3, Bootstrap 5.3 &amp; JavaScript.
+        </div>
+        <div class="d-flex gap-3 mt-2 mt-md-0">
+          <a href="#" class="text-decoration-none text-muted">Privacy Policy</a>
+          <span>•</span>
+          <a href="#" class="text-decoration-none text-muted">Editorial Policy</a>
+          <span>•</span>
+          <a href="#" class="text-decoration-none text-muted">Contact Aria</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       SCRIPTS
+       ========================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <script src="js/blog-data.js"></script>
+  <script src="js/blog-app.js"></script>
+
+</body>
+</html>

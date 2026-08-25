@@ -1,0 +1,832 @@
+/* ==========================================================================
+   CASE ZERO — CLASSIFIED TACTICAL THEME STYLESHEET
+   ========================================================================== */
+
+:root {
+  --bg-primary: #0a0c10;
+  --bg-secondary: #11141c;
+  --bg-tertiary: #181d28;
+  --bg-glass: rgba(17, 20, 28, 0.75);
+  --bg-glass-heavy: rgba(10, 12, 16, 0.92);
+  --border-color: rgba(0, 240, 255, 0.2);
+  --border-glow: rgba(0, 240, 255, 0.4);
+  
+  /* Tactical Accent Colors */
+  --accent-cyan: #00f0ff;
+  --accent-amber: #ffb703;
+  --accent-crimson: #ff0055;
+  --accent-green: #00ff66;
+  --text-main: #d1d5db;
+  --text-muted: #6b7280;
+  --text-bright: #ffffff;
+  
+  /* Active Theme Colors (Default: Cyan/Tactical) */
+  --theme-accent: var(--accent-cyan);
+  --theme-glow: 0 0 15px rgba(0, 240, 255, 0.35);
+  --theme-border: rgba(0, 240, 255, 0.3);
+  
+  --font-mono: 'JetBrains Mono', monospace, Consolas, Courier;
+  --font-display: 'Orbitron', -apple-system, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Theme Variations */
+body[data-theme="amber"] {
+  --theme-accent: #ffb703;
+  --theme-glow: 0 0 15px rgba(255, 183, 3, 0.35);
+  --theme-border: rgba(255, 183, 3, 0.3);
+}
+
+body[data-theme="crimson"] {
+  --theme-accent: #ff0055;
+  --theme-glow: 0 0 15px rgba(255, 0, 85, 0.35);
+  --theme-border: rgba(255, 0, 85, 0.3);
+}
+
+body[data-theme="green"] {
+  --theme-accent: #00ff66;
+  --theme-glow: 0 0 15px rgba(0, 255, 102, 0.35);
+  --theme-border: rgba(0, 255, 102, 0.3);
+}
+
+/* Global Reset & Base */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-main);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  letter-spacing: 0.02em;
+}
+
+/* Background Tactical Grid */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: -2;
+}
+
+/* Vignette Shadow */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+  z-index: 999;
+}
+
+/* CRT Scanlines Overlay (Toggleable) */
+.scanlines-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1000;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  background-size: 100% 3px, 6px 100%;
+  opacity: 0.7;
+  display: block;
+}
+
+.scanlines-overlay.disabled {
+  display: none;
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-bright);
+}
+
+code, kbd, samp, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--theme-accent);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ffffff;
+}
+
+/* Neon Glow Elements */
+.glow-accent {
+  color: var(--theme-accent);
+  text-shadow: var(--theme-glow);
+}
+
+.glow-crimson {
+  color: var(--accent-crimson);
+  text-shadow: 0 0 12px rgba(255, 0, 85, 0.5);
+}
+
+.glow-amber {
+  color: var(--accent-amber);
+  text-shadow: 0 0 12px rgba(255, 183, 3, 0.5);
+}
+
+.glow-green {
+  color: var(--accent-green);
+  text-shadow: 0 0 12px rgba(0, 255, 102, 0.5);
+}
+
+/* Tactical HUD Panels & Glassmorphism */
+.tactical-card {
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--theme-border);
+  border-radius: 6px;
+  position: relative;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.tactical-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 10px;
+  right: 10px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--theme-accent), transparent);
+}
+
+.tactical-card:hover {
+  border-color: var(--theme-accent);
+  box-shadow: var(--theme-glow), 0 8px 32px rgba(0, 0, 0, 0.7);
+}
+
+/* Corner Cut HUD Decorators */
+.hud-corner {
+  position: relative;
+}
+.hud-corner::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--theme-accent);
+  border-bottom: 2px solid var(--theme-accent);
+}
+
+/* Tactical Badges & Stamps */
+.classified-stamp {
+  display: inline-block;
+  padding: 4px 12px;
+  border: 2px solid var(--accent-crimson);
+  color: var(--accent-crimson);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  transform: rotate(-3deg);
+  box-shadow: 0 0 10px rgba(255, 0, 85, 0.3);
+  user-select: none;
+}
+
+.badge-tactical {
+  background: rgba(0, 240, 255, 0.1);
+  border: 1px solid var(--theme-border);
+  color: var(--theme-accent);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 3px 8px;
+  border-radius: 3px;
+  letter-spacing: 0.05em;
+}
+
+/* Redacted Text Effect (Interactive unredact on hover/click) */
+.redacted {
+  background-color: #000;
+  color: transparent;
+  padding: 0 4px;
+  border-radius: 2px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  display: inline-block;
+}
+
+.redacted::after {
+  content: "[CLASSIFIED]";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  text-align: center;
+  color: #555;
+  font-size: 0.75em;
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  opacity: 0.8;
+}
+
+.redacted:hover, .redacted.revealed {
+  background-color: rgba(255, 0, 85, 0.15);
+  color: #ff88a3;
+  box-shadow: 0 0 8px rgba(255, 0, 85, 0.4);
+}
+
+.redacted:hover::after, .redacted.revealed::after {
+  display: none;
+}
+
+/* Top Tactical Navigation */
+.navbar-tactical {
+  background: rgba(10, 12, 16, 0.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--theme-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+  z-index: 1020;
+}
+
+.nav-link-tactical {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--text-muted) !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 0.8rem !important;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.nav-link-tactical:hover, .nav-link-tactical.active {
+  color: var(--theme-accent) !important;
+  text-shadow: var(--theme-glow);
+}
+
+.nav-link-tactical.active::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+  height: 2px;
+  background: var(--theme-accent);
+  box-shadow: var(--theme-glow);
+}
+
+/* Pulsing Status Indicators */
+.pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 6px;
+}
+
+.pulse-dot.danger {
+  background: var(--accent-crimson);
+  box-shadow: 0 0 10px var(--accent-crimson);
+  animation: pulse-danger 1.4s infinite;
+}
+
+.pulse-dot.online {
+  background: var(--accent-green);
+  box-shadow: 0 0 10px var(--accent-green);
+  animation: pulse-online 2s infinite;
+}
+
+@keyframes pulse-danger {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(1.3); }
+}
+
+@keyframes pulse-online {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* Hero Section */
+.hero-section {
+  position: relative;
+  padding: 100px 0 60px 0;
+  background: radial-gradient(circle at 50% 20%, rgba(0, 240, 255, 0.08) 0%, transparent 60%);
+}
+
+.hero-title {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-shadow: 0 0 25px rgba(0, 240, 255, 0.4);
+}
+
+.hero-subtext {
+  font-family: var(--font-mono);
+  color: #94a3b8;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* Tactical Stats Ribbon */
+.stats-ribbon {
+  background: rgba(17, 20, 28, 0.9);
+  border-top: 1px solid var(--theme-border);
+  border-bottom: 1px solid var(--theme-border);
+  padding: 15px 0;
+}
+
+.stat-box {
+  border-right: 1px dashed rgba(255, 255, 255, 0.1);
+  padding: 0 15px;
+}
+.stat-box:last-child {
+  border-right: none;
+}
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--theme-accent);
+}
+.stat-label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   EVIDENCE BOARD (CORKBOARD / TACTICAL PINBOARD)
+   ========================================================================== */
+.evidence-board-container {
+  background: #0d1017 url('data:image/svg+xml;utf8,<svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg"><g fill="%231a202c" fill-opacity="0.3"><circle cx="20" cy="20" r="1.5"/></g></svg>');
+  border: 2px solid var(--theme-border);
+  border-radius: 8px;
+  min-height: 600px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.8), 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+#evidence-canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.evidence-card {
+  position: absolute;
+  width: 220px;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  padding: 10px;
+  cursor: grab;
+  user-select: none;
+  z-index: 2;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.7);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.2s ease;
+}
+
+.evidence-card:active {
+  cursor: grabbing;
+  z-index: 10 !important;
+  transform: scale(1.04) !important;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.9), var(--theme-glow);
+}
+
+.evidence-card.selected {
+  border-color: var(--accent-crimson);
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
+}
+
+.evidence-pin {
+  width: 14px;
+  height: 14px;
+  background: var(--accent-crimson);
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+  z-index: 3;
+}
+
+.evidence-img-frame {
+  height: 110px;
+  background: #000;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.evidence-img-frame img, .evidence-img-frame svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.evidence-tag {
+  font-size: 0.65rem;
+  font-family: var(--font-mono);
+  padding: 2px 6px;
+  border-radius: 2px;
+  text-transform: uppercase;
+}
+
+.tag-forensic { background: rgba(0, 240, 255, 0.15); color: var(--accent-cyan); border: 1px solid var(--accent-cyan); }
+.tag-suspect { background: rgba(255, 0, 85, 0.15); color: var(--accent-crimson); border: 1px solid var(--accent-crimson); }
+.tag-digital { background: rgba(0, 255, 102, 0.15); color: var(--accent-green); border: 1px solid var(--accent-green); }
+.tag-audio { background: rgba(255, 183, 3, 0.15); color: var(--accent-amber); border: 1px solid var(--accent-amber); }
+
+/* ==========================================================================
+   CCTV SURVEILLANCE SUITE & RADAR
+   ========================================================================== */
+.cctv-monitor-frame {
+  background: #050608;
+  border: 2px solid #202634;
+  border-radius: 6px;
+  padding: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cctv-feed-canvas {
+  width: 100%;
+  height: 280px;
+  background: #000000;
+  display: block;
+  border-radius: 4px;
+}
+
+.cctv-hud-overlay {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: #00ff66;
+  text-shadow: 0 0 5px #00ff66;
+  z-index: 5;
+}
+
+.cctv-btn-channel {
+  background: rgba(17, 20, 28, 0.8);
+  border: 1px solid var(--theme-border);
+  color: var(--text-main);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  padding: 6px 12px;
+  border-radius: 3px;
+  transition: all 0.2s;
+  cursor: pointer;
+}
+
+.cctv-btn-channel:hover, .cctv-btn-channel.active {
+  background: var(--theme-accent);
+  color: #000;
+  font-weight: 700;
+  box-shadow: var(--theme-glow);
+}
+
+/* Facility Interactive Sector Map */
+.facility-map-svg {
+  width: 100%;
+  height: 280px;
+  background: #080a0f;
+  border: 1px solid var(--theme-border);
+  border-radius: 6px;
+}
+
+.sector-node {
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.sector-node:hover {
+  filter: brightness(1.4);
+}
+
+/* ==========================================================================
+   TERMINAL / HACKER CLI CONSOLE
+   ========================================================================== */
+.terminal-window {
+  background: #06080c;
+  border: 1px solid var(--theme-border);
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8);
+}
+
+.terminal-header {
+  background: #11151f;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 8px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.terminal-dots span {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+.dot-red { background: #ff5f56; }
+.dot-yellow { background: #ffbd2e; }
+.dot-green { background: #27c93f; }
+
+.terminal-body {
+  height: 340px;
+  padding: 15px;
+  overflow-y: auto;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: #00ff66;
+  line-height: 1.6;
+}
+
+.terminal-prompt-line {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.terminal-prompt-prefix {
+  color: var(--accent-cyan);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+
+.terminal-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  width: 100%;
+}
+
+/* ==========================================================================
+   PERSONNEL & SUSPECTS DOSSIER
+   ========================================================================== */
+.suspect-card {
+  background: var(--bg-glass);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+}
+
+.suspect-card:hover {
+  border-color: var(--theme-accent);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), var(--theme-glow);
+}
+
+.suspect-avatar-box {
+  height: 180px;
+  background: #0b0e14;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.suspect-avatar-box img, .suspect-avatar-box svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.threat-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.threat-bar-fill {
+  height: 100%;
+  background: var(--accent-crimson);
+  box-shadow: 0 0 8px var(--accent-crimson);
+}
+
+/* ==========================================================================
+   AUDIO LOGS & WAVEFORM VISUALIZER
+   ========================================================================== */
+.audio-player-card {
+  background: #0f121a;
+  border: 1px solid var(--theme-border);
+  border-radius: 6px;
+  padding: 16px;
+}
+
+.waveform-canvas {
+  width: 100%;
+  height: 60px;
+  background: #080a0f;
+  border-radius: 4px;
+  display: block;
+}
+
+/* ==========================================================================
+   TACTICAL BUTTONS & INPUTS
+   ========================================================================== */
+.btn-tactical {
+  background: transparent;
+  border: 1px solid var(--theme-accent);
+  color: var(--theme-accent);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  padding: 8px 18px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.btn-tactical:hover {
+  background: var(--theme-accent);
+  color: #000;
+  font-weight: 700;
+  box-shadow: var(--theme-glow);
+}
+
+.btn-tactical-solid {
+  background: var(--theme-accent);
+  color: #000;
+  font-weight: 700;
+  border: 1px solid var(--theme-accent);
+  box-shadow: var(--theme-glow);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  padding: 8px 18px;
+  border-radius: 4px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.btn-tactical-solid:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000;
+}
+
+.btn-tactical-crimson {
+  border-color: var(--accent-crimson);
+  color: var(--accent-crimson);
+}
+
+.btn-tactical-crimson:hover {
+  background: var(--accent-crimson);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(255, 0, 85, 0.5);
+}
+
+/* Modal Customization */
+.modal-tactical .modal-content {
+  background: var(--bg-glass-heavy);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--theme-border);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.9), var(--theme-glow);
+  color: var(--text-main);
+}
+
+.modal-tactical .modal-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.modal-tactical .modal-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Fingerprint Scanner Animation */
+.fingerprint-scanner {
+  width: 90px;
+  height: 110px;
+  border: 2px dashed var(--theme-accent);
+  border-radius: 8px;
+  margin: 0 auto;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.fingerprint-scanner:hover {
+  background: rgba(0, 240, 255, 0.05);
+}
+
+.fingerprint-laser {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--theme-accent);
+  box-shadow: var(--theme-glow);
+  animation: scan-move 1.8s infinite ease-in-out;
+}
+
+@keyframes scan-move {
+  0%, 100% { top: 0%; opacity: 0.2; }
+  50% { top: 95%; opacity: 1; }
+}
+
+/* Certificate Generator Printable Card */
+.case-clearance-cert {
+  background: linear-gradient(135deg, #10141e 0%, #080a0f 100%);
+  border: 2px double var(--theme-accent);
+  padding: 25px;
+  border-radius: 8px;
+  position: relative;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+/* Glitch Text Keyframe */
+.glitch-hover:hover {
+  animation: text-glitch 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94) both infinite;
+}
+
+@keyframes text-glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-2px, 2px); color: var(--accent-crimson); }
+  40% { transform: translate(-2px, -2px); color: var(--accent-cyan); }
+  60% { transform: translate(2px, 2px); }
+  80% { transform: translate(2px, -2px); }
+  100% { transform: translate(0); }
+}
+
+/* Responsive adjustments */
+@media (max-width: 991.98px) {
+  .hero-title {
+    font-size: 2.2rem;
+  }
+  .evidence-board-container {
+    min-height: 480px;
+  }
+  .stat-box {
+    border-right: none;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+    margin-bottom: 10px;
+  }
+  .stat-box:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+  }
+}
